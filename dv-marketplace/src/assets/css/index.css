@@ -123,3 +123,38 @@
 	display: block;
 
 }
+
+.mkt-action-install {
+	background-color: #0d6efd;
+	border-color: #0d6efd;
+	color: #fff;
+}
+
+.mkt-action-install:hover,
+.mkt-action-install:focus {
+	background-color: #0b5ed7;
+	border-color: #0a58ca;
+	color: #fff;
+}
+
+.mkt-action-download {
+	background-color: transparent;
+	border: 1px solid transparent;
+	color: inherit;
+}
+
+.mkt-home-tabs {
+	border-bottom: 1px solid var(--bs-nav-tabs-border-color);
+}
+
+.mkt-home-tabs .nav-link {
+	background-color: var(--bs-tertiary-bg);
+	color: var(--bs-secondary-color);
+	font-weight: 500;
+}
+
+.mkt-home-tabs .nav-link.active {
+	background-color: var(--bs-secondary-bg);
+	color: var(--bs-emphasis-color);
+	font-weight: 700;
+}

@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import CardDeck from "../../UI/CardDeck";
 import { MarketplaceLinkCard } from "../../UI/MarketplaceCard";
-import DvPromoCarrousel from "./DvPromoCarrousel";
 import useMarketplaceHome from "./useMarketplaceHome";
 function MarketplaceHome () {
 
@@ -24,8 +23,6 @@ function MarketplaceHome () {
     }, [isAdmin, selectedStatus]);
 
     return (<>
-        <DvPromoCarrousel />
-
         <div className="container-fluid" style={{display: 'flex', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center'}}>
             <div className='col-xl-8 col-lg-10 col-md-12 col-sm-12 col-12' style={{
                 display: 'flex',

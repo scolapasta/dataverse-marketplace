@@ -15,17 +15,15 @@ import org.dataverse.marketplace.repository.UserRepo;
 import org.dataverse.marketplace.security.ApplicationRoles;
 import org.dataverse.marketplace.service.ExternalToolService;
 import org.dataverse.marketplace.service.ExternalToolVersionService;
+import org.dataverse.marketplace.service.MarketplaceItemService;
 import org.dataverse.marketplace.service.ResourceStorageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import org.dataverse.marketplace.security.UserDetailsImpl;
 
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
@@ -46,6 +44,9 @@ public class ExternalToolController {
 
     @Autowired
     private UserRepo userRepository;
+
+    @Autowired
+    private MarketplaceItemService marketplaceItemService;
 
     /**
      * Method to retrieve all external tools
@@ -103,27 +104,7 @@ public class ExternalToolController {
     public ResponseEntity<?> getToolById(@PathVariable("toolId") Long toolId) {
 
         ExternalTool tool = externalToolService.getToolById(toolId);
-
-        boolean canSee = tool != null;
-
-        if (canSee && tool.getStatus() == org.dataverse.marketplace.model.enums.ItemStatus.DRAFT) {
-            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-            boolean isAuthenticated = auth != null && auth.isAuthenticated()
-                && !(auth instanceof AnonymousAuthenticationToken);
-
-            if (isAuthenticated) {
-                boolean isAdmin = auth.getAuthorities().stream()
-                    .anyMatch(a -> "ADMIN".equals(a.getAuthority()));
-                if (!isAdmin) {
-                    UserDetailsImpl userDetails = (UserDetailsImpl) auth.getPrincipal();
-                    canSee = tool.getOwner().getId().equals(userDetails.getId());
-                }
-            } else {
-                canSee = false;
-            }
-        }
-
-        if (!canSee) {
+        if (!marketplaceItemService.canViewItem(tool, SecurityContextHolder.getContext().getAuthentication())) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(new ServerMessageResponse(
                     HttpStatus.NOT_FOUND,

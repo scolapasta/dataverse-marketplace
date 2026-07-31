@@ -123,7 +123,7 @@ const ViewExternalTool = () => {
                                             <td>
                                                 <button
                                                     type="button"
-                                                    className="btn bi-rocket-takeoff"
+                                                    className="btn bi-rocket-takeoff mkt-action-install"
                                                     onClick={() => {
                                                         setToolToInstall(manifest);
                                                         setShowModal(true);
@@ -134,7 +134,7 @@ const ViewExternalTool = () => {
 
                                                 <button
                                                     type="button"
-                                                    className="btn bi-download"
+                                                    className="btn bi-download mkt-action-download"
                                                     onClick={() => {
                                                         downloadManifest(manifest);
                                                     }}

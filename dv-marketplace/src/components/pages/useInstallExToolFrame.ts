@@ -43,8 +43,15 @@ export default function useInstallExToolFrame(
     const { hostname, apiKey, useHttps } = formData;
     const protocol = useHttps ? "https" : "http";
     const url = `${protocol}://${hostname}/api/externalTools?key=${apiKey}`;
+    const safeUrl = `${protocol}://${hostname}/api/externalTools?key=REDACTED`;
 
     const json = JSON.parse(JSON.stringify(manifest, null, 2));
+
+    console.info("Installing external tool to Dataverse:", {
+      url: safeUrl,
+      hostname,
+      useHttps,
+    });
 
     axios.post(url, json, {
       headers: {
@@ -56,7 +63,32 @@ export default function useInstallExToolFrame(
         handleClose();
       })
       .catch((error) => {
-        toast.error(`Error installing External Tool: ${error.response?.data?.message || error.message}`);        
+        if (axios.isAxiosError(error)) {
+          const responseMessage = error.response?.data?.message || error.response?.data?.error;
+          if (!error.response) {
+            console.error("External tool install network/CORS error", {
+              url: safeUrl,
+              message: error.message,
+              code: error.code,
+            });
+            toast.error(
+              `Network/CORS error installing External Tool. URL: ${safeUrl}. Check protocol (http/https), CORS, and reachability.`
+            );
+            return;
+          }
+          console.error("External tool install HTTP error", {
+            url: safeUrl,
+            status: error.response.status,
+            data: error.response.data,
+          });
+          toast.error(
+            `Error installing External Tool (${error.response.status}): ${responseMessage || error.message}`
+          );
+          return;
+        }
+
+        console.error("Unexpected external tool install error", error);
+        toast.error(`Error installing External Tool: ${error?.message || "Unknown error"}`);
       });
 
   }

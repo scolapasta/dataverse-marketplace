@@ -29,6 +29,9 @@ public class ExternalToolService {
 
     @Autowired
     private MarketplaceItemImageRepo marketplaceItemImageRepo;
+
+    @Autowired
+    private MarketplaceItemService marketplaceItemService;
     
     @Cacheable(value = "externalTools", key = "#root.methodName")
     public List<ExternalToolDTO> getAllTools() {
@@ -58,9 +61,7 @@ public class ExternalToolService {
             org.dataverse.marketplace.model.enums.ItemStatus status,
             User currentUser) {
 
-        boolean isAdmin = currentUser != null &&
-                          currentUser.getRoles().stream()
-                              .anyMatch(role -> "ADMIN".equals(role.getName()));
+        boolean isAdmin = marketplaceItemService.isAdmin(currentUser);
 
         Long userId = currentUser != null ? currentUser.getId() : null;
 
@@ -81,18 +82,12 @@ public class ExternalToolService {
 
     @CacheEvict(value = "externalTools", allEntries = true)
     public void makeToolPublic(Long toolId) {
-        ExternalTool tool = externalToolRepo.findById(toolId)
-            .orElseThrow(() -> new RuntimeException("Tool not found"));
-        tool.setStatus(org.dataverse.marketplace.model.enums.ItemStatus.PUBLIC);
-        externalToolRepo.save(tool);
+        marketplaceItemService.makeItemPublic(toolId);
     }
 
     @CacheEvict(value = "externalTools", allEntries = true)
     public void makeToolDraft(Long toolId) {
-        ExternalTool tool = externalToolRepo.findById(toolId)
-            .orElseThrow(() -> new RuntimeException("Tool not found"));
-        tool.setStatus(org.dataverse.marketplace.model.enums.ItemStatus.DRAFT);
-        externalToolRepo.save(tool);
+        marketplaceItemService.makeItemDraft(toolId);
     }
 
     public List<ExternalToolDTO> getAllToolsByOwnerId(Long ownerId) {

@@ -54,6 +54,37 @@ export interface ExternalTool {
   ownerId: number;
 }
 
+export interface License {
+  id: number;
+  name: string;
+  manifestName?: string;
+  status: 'draft' | 'public';
+  ownerId: number;
+  uri: string;
+  shortDescription: string;
+  manifestDescription?: string;
+  iconUrl?: string;
+  active: boolean;
+  sortOrder?: number;
+  rightsIdentifier?: string;
+  rightsIdentifierScheme?: string;
+  schemeUri?: string;
+  languageCode?: string;
+}
+
+export interface LicenseManifest {
+  name: string;
+  shortDescription: string;
+  uri: string;
+  iconUrl?: string;
+  active: boolean;
+  sortOrder?: number;
+  rightsIdentifier?: string;
+  rightsIdentifierScheme?: string;
+  schemeUri?: string;
+  languageCode?: string;
+}
+
 export type User = {
   id: number;
   username: string;
@@ -79,5 +110,3 @@ export enum Theme {
   DARK = "dark",
   AUTO = "auto"
 }
-
-

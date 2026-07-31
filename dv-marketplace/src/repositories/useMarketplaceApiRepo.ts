@@ -14,53 +14,53 @@ export default function useMarketplaceApiRepo() {
     
     const jwtToken = userContext.user ? userContext.user.accessToken : '';
 
-    const deleteBodyRequest = async (url: string) => {
+    const deleteBodyRequest = async (url: string, successMessage?: string) => {
         const confirmed = window.confirm("Are you sure you want to delete this item?");
         if (!confirmed) {
             toast.error("Operation cancelled by user.");
         } else {
-            return makeApiBodyRequest(url, 'DELETE', new FormData());
+            return makeApiBodyRequest(url, 'DELETE', new FormData(), successMessage);
         }
         return;
     }
 
-    const postBodyRequest = async (url: string, FormData: FormData) => {
-        return makeApiBodyRequest(url, 'POST', FormData);
+    const postBodyRequest = async (url: string, FormData: FormData, successMessage?: string) => {
+        return makeApiBodyRequest(url, 'POST', FormData, successMessage);
     }
     
 
-    const putBodyRequest = async (url: string, formData: FormData) => {
-        return makeApiBodyRequest(url, 'PUT', formData);
+    const putBodyRequest = async (url: string, formData: FormData, successMessage?: string) => {
+        return makeApiBodyRequest(url, 'PUT', formData, successMessage);
     }
 
 
-    const deleteFormRequest = async (url: string) => {
+    const deleteFormRequest = async (url: string, successMessage?: string) => {
         const confirmed = window.confirm("Are you sure you want to delete this item?");
         if (!confirmed) {            
             toast.error("Operation cancelled by user.");
         } else {
-            return makeApiFormRequest(url, 'DELETE', new FormData());
+            return makeApiFormRequest(url, 'DELETE', new FormData(), successMessage);
         }
         return;
     }
 
-    const postFormRequest = async (url: string, formData: FormData) => {
-        return makeApiFormRequest(url, 'POST', formData);
+    const postFormRequest = async (url: string, formData: FormData, successMessage?: string) => {
+        return makeApiFormRequest(url, 'POST', formData, successMessage);
     }
 
-    const putFormRequest = async (url: string, formData: FormData) => {
-        return makeApiFormRequest(url, 'PUT', formData);
+    const putFormRequest = async (url: string, formData: FormData, successMessage?: string) => {
+        return makeApiFormRequest(url, 'PUT', formData, successMessage);
     }
 
-    const makeApiBodyRequest = async (url: string, method: string, formData: FormData) => {
-        return handleRequest(url, method, formData, true);
+    const makeApiBodyRequest = async (url: string, method: string, formData: FormData, successMessage?: string) => {
+        return handleRequest(url, method, formData, true, successMessage);
     }
 
-    const makeApiFormRequest = async (url: string, method: string, formData: FormData) => {
-         return handleRequest(url, method, formData, false);
+    const makeApiFormRequest = async (url: string, method: string, formData: FormData, successMessage?: string) => {
+         return handleRequest(url, method, formData, false, successMessage);
     }
 
-    const handleRequest = async (url: string, method: string, formData: FormData, bodyRequest: boolean) => {
+    const handleRequest = async (url: string, method: string, formData: FormData, bodyRequest: boolean, successMessage?: string) => {
         try {
             const data = bodyRequest ? convertFormDataToJson(formData) : formData;
             const headers = bodyRequest ? {
@@ -77,7 +77,9 @@ export default function useMarketplaceApiRepo() {
                 headers: headers
             });
 
-            if (response.data.message) {
+            if (successMessage) {
+                toast.success(successMessage);
+            } else if (response.data.message) {
                 toast.success(response.data.message);
             } else {
                 toast.success("Operation successful");

@@ -47,7 +47,7 @@ export const RowCard = ({ header, imageId, text, link, children }: CardDeckProps
     );
 }
 
-export const BaseCard = ({ header, imageId, text, link, status, children }: CardDeckProps) => {
+export const BaseCard = ({ header, imageId, text, status, children }: CardDeckProps) => {
 
   const { getImageUrl } = useMarketplaceApiRepo();
   return (

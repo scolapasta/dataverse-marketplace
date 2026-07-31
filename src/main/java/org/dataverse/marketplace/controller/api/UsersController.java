@@ -18,6 +18,7 @@ import org.dataverse.marketplace.payload.auth.UserDTO;
 import org.dataverse.marketplace.repository.UserRepo;
 import org.dataverse.marketplace.security.ApplicationRoles;
 import org.dataverse.marketplace.service.ExternalToolService;
+import org.dataverse.marketplace.service.LicenseService;
 
 
 @RestController
@@ -28,7 +29,10 @@ public class UsersController {
     UserRepo userRepository;
 
     @Autowired
-    private ExternalToolService externalToolService;    
+    private ExternalToolService externalToolService;
+
+    @Autowired
+    private LicenseService licenseService;
 
     @PreAuthorize(ApplicationRoles.ADMIN_ROLE)
     @GetMapping()
@@ -72,6 +76,11 @@ public class UsersController {
 
         return ResponseEntity.ok(externalToolService.getAllToolsByOwnerId(ownerId));
 
-    }    
+    }
+
+    @GetMapping("/{ownerId}/licenses")
+    public ResponseEntity<?> getLicensesByOwnerId(@PathVariable("ownerId") Long ownerId) {
+        return ResponseEntity.ok(licenseService.getAllLicensesByOwnerId(ownerId));
+    }
 
 }

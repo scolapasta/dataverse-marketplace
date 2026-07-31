@@ -26,7 +26,7 @@ export default function useEditVersionCard({ tool }: { tool: ExternalTool | unde
 
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
-        const data = await putBodyRequest(`/api/versions/${versionId}`, formData);
+        const data = await putBodyRequest(`/api/versions/${versionId}`, formData, "Version updated");
         if (data) {
             const version = tool?.versions.find((version) => version.id === versionId);
             if (version) {
@@ -47,7 +47,7 @@ export default function useEditVersionCard({ tool }: { tool: ExternalTool | unde
             formData.append("types", values[0]); // append duplicate to ensure array
         }
 
-        const data = await putBodyRequest(`/api/versions/${versionId}/manifest`, formData);
+        const data = await putBodyRequest(`/api/versions/${versionId}/manifest`, formData, "Manifest updated");
         if (data) {
             const version = tool?.versions.find((version) => version.id === versionId);
             if (version) {

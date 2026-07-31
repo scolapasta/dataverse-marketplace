@@ -18,6 +18,9 @@ const NavOptions = () => {
                         <Dropdown.Item as={Link} to="/addExtTool" className="nav-link">
                             Add External Tool
                         </Dropdown.Item>
+                        <Dropdown.Item as={Link} to="/addLicense" className="nav-link">
+                            Add License
+                        </Dropdown.Item>
                     </Dropdown.Menu>
                 </Dropdown>
             )}
